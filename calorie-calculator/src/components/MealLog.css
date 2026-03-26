@@ -1,0 +1,155 @@
+.meal-log {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.meal-log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meal-log-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  border-radius: 8px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.clear-btn:hover {
+  border-color: #f87171;
+  color: #f87171;
+}
+
+.meal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meal-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meal-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.meal-time {
+  font-size: 0.8rem;
+  color: #64748b;
+  background: #0f172a;
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+}
+
+.meal-total-cal {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4ade80;
+  margin-left: auto;
+}
+
+.remove-meal-btn {
+  background: transparent;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.remove-meal-btn:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.meal-image {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.meal-description {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.meal-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.meal-items-table th {
+  text-align: left;
+  color: #64748b;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid #334155;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meal-items-table td {
+  padding: 0.35rem 0.5rem;
+  color: #cbd5e1;
+  border-bottom: 1px solid #1e293b;
+}
+
+.meal-items-table tbody tr:last-child td {
+  border-bottom: 1px solid #334155;
+}
+
+.portion {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.cal-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.meal-items-table tfoot td {
+  font-weight: 700;
+  color: #f1f5f9;
+  border-bottom: none;
+  padding-top: 0.5rem;
+}
+
+.total-row {
+  color: #4ade80;
+}
+
+.meal-notes {
+  font-size: 0.8rem;
+  color: #64748b;
+  background: rgba(100, 116, 139, 0.1);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
