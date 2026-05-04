@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI + WordPress + Lovable — 8-tunnine koolitus | Tallinna Majanduskool</title>
+  <meta name="description" content="Õpi ehitama oma veebilehte AI-ga — ühe päevaga, ilma ühegi rea koodita. 8-tunnine praktiline koolitus mittetehnilistele ettevõtjatele ja turundajatele. 8. juuni 2026." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-900: #111827;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-light: #eff6ff;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --yellow: #d97706;
+      --yellow-light: #fffbeb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--gray-900);
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    .container--wide { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--gray-200); }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 32px; }
+    h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+    p { color: var(--gray-700); }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn--primary { background: var(--accent); color: var(--white); }
+    .btn--primary:hover { background: var(--accent-dark); }
+    .btn--outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+    .btn--lg { padding: 20px 40px; font-size: 1.15rem; }
+
+    /* ─── ANNOUNCEMENT BAR ─── */
+    .announcement-bar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+    }
+    .announcement-bar strong { color: #facc15; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--gray-50);
+      padding: 80px 0 72px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .hero__eyebrow {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .hero__title { margin-bottom: 20px; }
+    .hero__title span { color: var(--accent); }
+    .hero__subtitle {
+      font-size: 1.2rem;
+      color: var(--gray-700);
+      max-width: 580px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero__meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      font-size: 0.9rem;
+      color: var(--gray-500);
+    }
+    .hero__meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero__meta-icon { font-size: 1rem; }
+    .hero__cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero__note { font-size: 0.82rem; color: var(--gray-500); }
+    .hero__social-proof {
+      padding: 20px 24px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero__social-proof-text { font-size: 0.9rem; color: var(--gray-700); }
+    .hero__logos {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo-placeholder {
+      background: var(--gray-200);
+      border-radius: 6px;
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gray-500);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── PAIN POINTS ─── */
+    .pain { background: var(--white); }
+    .pain__intro {
+      font-size: 1.1rem;
+      color: var(--gray-700);
+      margin-bottom: 28px;
+    }
+    .pain__list { list-style: none; margin-bottom: 36px; }
+    .pain__list li {
+      padding: 12px 0 12px 32px;
+      position: relative;
+      color: var(--gray-700);
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 1.02rem;
+    }
+    .pain__list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--gray-400);
+      font-weight: 700;
+    }
+    .pain__solution { margin-top: 32px; }
+    .pain__solution-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--gray-900);
+    }
+    .checkmarks { list-style: none; }
+    .checkmarks li {
+      padding: 8px 0 8px 32px;
+      position: relative;
+      color: var(--gray-700);
+      font-size: 1rem;
+    }
+    .checkmarks li::before {
+      content: "✅";
+      position: absolute;
+      left: 0;
+    }
+
+    /* ─── OUTCOMES ─── */
+    .outcomes { background: var(--gray-50); }
+    .outcomes__intro {
+      font-size: 1.05rem;
+      color: var(--gray-700);
+      margin-bottom: 28px;
+    }
+    .outcomes__cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .outcome-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .outcome-card__icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .outcome-card__title { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; color: var(--gray-900); }
+    .outcome-card__text { font-size: 0.88rem; color: var(--gray-500); line-height: 1.5; }
+    .outcomes__builder-box {
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-top: 24px;
+    }
+    .outcomes__builder-box p { color: rgba(255,255,255,0.9); font-size: 1rem; margin-top: 8px; }
+    .outcomes__builder-box strong { color: var(--white); font-size: 1.1rem; }
+
+    /* ─── SKILLS ─── */
+    .skills { background: var(--white); }
+    .skills__list { list-style: none; display: grid; gap: 14px; }
+    .skills__list li {
+      padding: 14px 16px 14px 52px;
+      position: relative;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.97rem;
+      color: var(--gray-700);
+    }
+    .skills__list li::before {
+      content: "✅";
+      position: absolute;
+      left: 16px;
+      top: 14px;
+    }
+    .skills__note {
+      margin-top: 20px;
+      background: var(--yellow-light);
+      border-left: 3px solid var(--yellow);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: var(--gray-700);
+    }
+
+    /* ─── INSTRUCTOR ─── */
+    .instructor { background: var(--gray-50); }
+    .instructor__inner {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .instructor__photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: var(--gray-500);
+      text-align: center;
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .instructor__content { flex: 1; min-width: 240px; }
+    .instructor__name { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+    .instructor__tagline { color: var(--gray-500); margin-bottom: 16px; font-size: 0.95rem; }
+    .instructor__bio { margin-bottom: 20px; }
+    .instructor__tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tool-chip {
+      background: var(--gray-100);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+    .instructor__link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .instructor__link:hover { text-decoration: underline; }
+
+    /* ─── FOR WHOM ─── */
+    .for-whom { background: var(--white); }
+    .for-whom__items { display: grid; gap: 16px; }
+    .for-whom__item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+    }
+    .for-whom__icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .for-whom__text { color: var(--gray-700); font-size: 0.97rem; }
+
+    /* ─── WHAT'S INCLUDED ─── */
+    .included { background: var(--gray-50); }
+    .included__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .included__card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .included__card-icon { font-size: 1.6rem; margin-bottom: 12px; }
+    .included__card-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; color: var(--gray-900); }
+    .included__card-text { font-size: 0.88rem; color: var(--gray-500); line-height: 1.55; }
+
+    /* ─── AGENDA ─── */
+    .agenda { background: var(--white); }
+    .agenda__timeline { display: grid; gap: 0; }
+    .agenda__block {
+      display: flex;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .agenda__block:last-child { border-bottom: none; }
+    .agenda__block--lunch { background: var(--gray-50); margin: 0 -24px; padding: 20px 24px; }
+    .agenda__time {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      min-width: 100px;
+      padding-top: 4px;
+    }
+    .agenda__content { flex: 1; }
+    .agenda__block-title { font-weight: 700; margin-bottom: 4px; }
+    .agenda__block-desc { font-size: 0.9rem; color: var(--gray-500); }
+    .agenda__full-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* ─── REVIEWS ─── */
+    .reviews { background: var(--gray-50); }
+    .reviews__rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      font-size: 1.05rem;
+    }
+    .reviews__stars { color: #f59e0b; font-size: 1.2rem; }
+    .reviews__score { font-weight: 800; font-size: 1.4rem; }
+    .reviews__count { color: var(--gray-500); font-size: 0.9rem; }
+    .reviews__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .review-card__quote {
+      font-size: 0.95rem;
+      color: var(--gray-700);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .review-card__quote::before { content: "\201C"; }
+    .review-card__quote::after { content: "\201D"; }
+    .review-card__author {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--gray-900);
+    }
+    .review-card__role {
+      font-size: 0.82rem;
+      color: var(--gray-500);
+    }
+    .reviews__more {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* ─── SUCCESS STORIES ─── */
+    .stories { background: var(--white); }
+    .stories__list { display: grid; gap: 24px; }
+    .story-card {
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      background: var(--gray-50);
+      border-radius: 0 10px 10px 0;
+    }
+    .story-card__name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .story-card__context { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 12px; }
+    .story-card__text { font-size: 0.95rem; color: var(--gray-700); line-height: 1.65; }
+    .story-card__quote {
+      margin-top: 12px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: var(--gray-700);
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .stories__note {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--gray-400);
+      font-style: italic;
+    }
+
+    /* ─── PRICING ─── */
+    .pricing { background: var(--gray-50); }
+    .pricing__card {
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 36px;
+      max-width: 540px;
+    }
+    .pricing__card--featured { border-color: var(--accent); }
+    .pricing__badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .pricing__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 0.95rem;
+    }
+    .pricing__row:last-of-type { border-bottom: none; }
+    .pricing__row-label { color: var(--gray-700); }
+    .pricing__row-price { font-weight: 700; color: var(--gray-900); }
+    .pricing__row-price--featured { color: var(--accent); font-size: 1.1rem; }
+    .pricing__row--strike .pricing__row-price { text-decoration: line-through; color: var(--gray-400); font-weight: 400; }
+    .pricing__footer {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pricing__vat { font-size: 0.82rem; color: var(--gray-400); }
+    .pricing__ttk {
+      background: var(--green-light);
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--green);
+      margin-top: 8px;
+    }
+    .pricing__contact {
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: var(--gray-500);
+    }
+    .pricing__contact a { color: var(--accent); text-decoration: none; }
+
+    /* ─── FAQ ─── */
+    .faq { background: var(--white); }
+    .faq__list { display: grid; gap: 16px; }
+    .faq__item {
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .faq__question {
+      font-weight: 700;
+      font-size: 0.97rem;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      border: none;
+      width: 100%;
+      text-align: left;
+      color: var(--gray-900);
+    }
+    .faq__question:hover { background: var(--gray-50); }
+    .faq__question-icon { color: var(--accent); font-size: 1.2rem; flex-shrink: 0; margin-left: 12px; transition: transform 0.2s; }
+    .faq__item.open .faq__question-icon { transform: rotate(45deg); }
+    .faq__answer {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.93rem;
+      color: var(--gray-700);
+      line-height: 1.65;
+      border-top: 1px solid var(--gray-100);
+    }
+    .faq__item.open .faq__answer { display: block; }
+
+    /* ─── CTA SECTION ─── */
+    .cta-section {
+      background: var(--black);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .cta-section h2 { color: var(--white); margin-bottom: 12px; }
+    .cta-section p { color: rgba(255,255,255,0.7); margin-bottom: 32px; font-size: 1.05rem; }
+    .cta-section .btn--primary { background: #facc15; color: var(--black); }
+    .cta-section .btn--primary:hover { background: #eab308; }
+    .cta-section__note { margin-top: 16px; color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+      padding: 40px 0;
+    }
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .footer__school { max-width: 300px; }
+    .footer__school-logo {
+      background: var(--gray-200);
+      border-radius: 6px;
+      padding: 10px 20px;
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gray-500);
+      margin-bottom: 10px;
+    }
+    .footer__school-text { font-size: 0.85rem; color: var(--gray-500); }
+    .footer__contact { font-size: 0.88rem; color: var(--gray-500); }
+    .footer__contact a { color: var(--accent); text-decoration: none; }
+    .footer__contact p + p { margin-top: 6px; }
+
+    /* ─── STICKY CTA (mobile) ─── */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      padding: 12px 16px;
+      z-index: 100;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sticky-cta__text { font-size: 0.85rem; font-weight: 600; color: var(--gray-900); }
+    .sticky-cta__sub { font-size: 0.75rem; color: var(--gray-500); }
+    .sticky-cta .btn { padding: 12px 20px; font-size: 0.9rem; white-space: nowrap; }
+
+    @media (max-width: 640px) {
+      .sticky-cta { display: flex; }
+      section { padding: 52px 0; }
+      .hero { padding: 56px 0 52px; }
+      .hero__meta { gap: 14px; }
+      .agenda__block { flex-direction: column; gap: 6px; }
+      .agenda__time { min-width: unset; }
+      .instructor__inner { flex-direction: column; }
+      .instructor__photo { align-self: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <strong>⚡ Varajane hind kehtib kuni [KUUPÄEV]</strong> — registreeru ja säästa [X] €
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__eyebrow">8. juuni 2026 · Tallinn · 8 akadeemilist tundi</div>
+    <h1 class="hero__title">
+      Õpi ehitama oma veebilehte <span>AI-ga</span> — ühe päevaga, ilma ühegi rea koodita
+    </h1>
+    <p class="hero__subtitle">
+      8-tunnine praktiline koolitus mittetehnilistele ettevõtjatele ja turundajatele. WordPress + Lovable + AI — koos, eesti keeles.
+    </p>
+    <div class="hero__meta">
+      <div class="hero__meta-item">
+        <span class="hero__meta-icon">📅</span>
+        <span>8. juuni 2026</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="hero__meta-icon">🕘</span>
+        <span>09:00 – 16:15</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="hero__meta-icon">📍</span>
+        <span>Tallinn</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="hero__meta-icon">🎓</span>
+        <span>Tallinna Majanduskool</span>
+      </div>
+    </div>
+    <div class="hero__cta">
+      <a href="#register" class="btn btn--primary btn--lg">Reserveeri oma koht →</a>
+    </div>
+    <p class="hero__note">💡 Töötukassa tunnustatud koolitus · Kuni 7 päeva enne tasuta tühistamine</p>
+
+    <div class="hero__social-proof" style="margin-top: 32px;">
+      <div class="hero__social-proof-text">
+        <strong>[X]+ osalejat</strong> varasematel koolitustel firmadest nagu
+      </div>
+      <div class="hero__logos">
+        <span class="logo-placeholder">Logo 1</span>
+        <span class="logo-placeholder">Logo 2</span>
+        <span class="logo-placeholder">Logo 3</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="container">
+    <h2>Kas see kõlab tuttavalt?</h2>
+    <p class="pain__intro">Sul on idee, mida tahad oma lehel realiseerida — aga oled alati kellestki teisest sõltuv.</p>
+    <ul class="pain__list">
+      <li>Sa ei taha oodata järgmist agentuuri arvet, et saada kampaania jaoks maandumisleht.</li>
+      <li>Iga väike muudatus nõuab meili, ootamist, arvet — ja sul pole enam kontrolli.</li>
+      <li>AI-maailm on segane ja sa pole kindel, kust alustada.</li>
+    </ul>
+
+    <div class="pain__solution">
+      <p class="pain__solution-title">See koolitus muudab selle ära:</p>
+      <ul class="checkmarks">
+        <li>Samm-sammuline juhendamine — sa tead täpselt, mida teha</li>
+        <li>Koodimisoskust pole vaja — AI teeb keerulise osa</li>
+        <li>Üks päev — ja sul on päris muudatus tehtud</li>
+        <li>Eesti keeles, eestikeelsete näidetega</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes">
+  <div class="container">
+    <h2>Mida sa päeva lõpuks oskad?</h2>
+    <p class="outcomes__intro">See koolitus on praktiline sisseastumiskoht. Sa ei vaata kõrvalt — sa teed ise.</p>
+
+    <div class="outcomes__cards">
+      <div class="outcome-card">
+        <div class="outcome-card__icon">👉</div>
+        <div class="outcome-card__title">Oskused, mis kanduvad üle</div>
+        <div class="outcome-card__text">Tööriistad tulevad ja lähevad — aga mõtlemine jääb. Need oskused töötavad ChatGPT, Claude, Lovable, Bolt, Cursor ja iga järgmise tööriistaga.</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-card__icon">🔨</div>
+        <div class="outcome-card__title">Tee ise käsitsi</div>
+        <div class="outcome-card__text">Iga plokk lõpeb harjutusega oma päris projektil. Sa lahkud päeva lõpus reaalse tulemusega — mitte ideega.</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-card__icon">🚀</div>
+        <div class="outcome-card__title">Enesekindlus tegutseda</div>
+        <div class="outcome-card__text">Pärast koolitust oskad ellu viia oma järgmise idee ilma kelleltki abi küsimata.</div>
+      </div>
+    </div>
+
+    <div class="outcomes__builder-box">
+      <strong>Päris väärtus on see, et õpid mõtlema nagu ehitaja.</strong>
+      <p>Päeva lõpus oskad muuta oma WordPressi lehte, ehitada Lovable'iga interaktiivseid tööriistu ja siduda need kokku — ja sul on enesekindlus järgmise idee elluviimiseks ilma kelleltki abi küsimata. 💪</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills">
+  <div class="container">
+    <h2>Mida sa õpid?</h2>
+    <ul class="skills__list">
+      <li>Muuta oma WordPressi lehe värve, sektsioone ja struktuuri AI vestluse kaudu</li>
+      <li>Ehitada Lovable'iga maandumislehti ja interaktiivseid tööriistu (kalkulaator, vorm, broneering)</li>
+      <li>Siduda Lovable lehe oma domeeniga ja lisada tööriistu WordPressi iframe'iga</li>
+      <li>Kirjutada SEO- ja AI-otsingusõbralikku sisu (FAQ schema, struktureeritud andmed)</li>
+      <li>Kasutada Claude Code'i Elementori mallide kiireks loomiseks</li>
+      <li>Otsustada targalt, millist tööriista millise ülesande jaoks kasutada</li>
+    </ul>
+    <div class="skills__note">
+      ⚠️ <strong>Miks just need tööriistad?</strong> Praegu õpetame WordPressi ja Lovable'i, sest need on selle töö jaoks parimad tööriistad sellel hetkel. Aga fookus on oskustel, mis töötavad iga tööriistaga.
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor">
+  <div class="container">
+    <h2>Õpid otse Jah Pajuga</h2>
+    <div class="instructor__inner">
+      <div class="instructor__photo">FOTO</div>
+      <div class="instructor__content">
+        <div class="instructor__name">Jah Paju</div>
+        <div class="instructor__tagline">Sinu juhendaja, kes on aidanud [X+] inimesel oma esimese AI-lehe ehitada</div>
+        <p class="instructor__bio">Aitab sul kiirelt alustada nende tööriistadega:</p>
+        <div class="instructor__tools">
+          <span class="tool-chip">WordPress + Elementor</span>
+          <span class="tool-chip">Lovable</span>
+          <span class="tool-chip">Claude (Pro & Code)</span>
+          <span class="tool-chip">ChatGPT</span>
+        </div>
+        <a href="#" class="instructor__link">Loe lähemalt Jahist →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-whom">
+  <div class="container">
+    <h2>Kellele see koolitus mõeldud on</h2>
+    <div class="for-whom__items">
+      <div class="for-whom__item">
+        <div class="for-whom__icon">👤</div>
+        <div class="for-whom__text">Sa tuled <strong>mittetehnilisest taustast</strong> ja ei oska kodeerida — turundaja, ettevõtja, sisulooja, koolitaja, HR-spetsialist.</div>
+      </div>
+      <div class="for-whom__item">
+        <div class="for-whom__icon">🎯</div>
+        <div class="for-whom__text">Sa tahad <strong>päris oskusi</strong>, mis töötavad iga vaibkoodimise tööriistaga — mitte ühekordset trikki.</div>
+      </div>
+      <div class="for-whom__item">
+        <div class="for-whom__icon">🔓</div>
+        <div class="for-whom__text">Sa tahad <strong>rohkem autonoomiat ja vabadust</strong> oma töös — lõpetada sõltuvus arendajatest iga väikese muudatuse pärast.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="included">
+  <div class="container">
+    <h2>Mis on hinna sees?</h2>
+    <div class="included__grid">
+      <div class="included__card">
+        <div class="included__card-icon">🎤</div>
+        <div class="included__card-title">Live sessioonid</div>
+        <div class="included__card-text">Õpid otse Jah Pajult, reaalajas, küsi-vasta formaadis.</div>
+      </div>
+      <div class="included__card">
+        <div class="included__card-icon">⚡</div>
+        <div class="included__card-title">Praktilised harjutused</div>
+        <div class="included__card-text">Sa õpid kõige rohkem tehes — iga ploki lõpus harjutus oma päris projektil.</div>
+      </div>
+      <div class="included__card">
+        <div class="included__card-icon">♾️</div>
+        <div class="included__card-title">Eluaegne ligipääs salvestustele</div>
+        <div class="included__card-text">Tule sisule tagasi, millal vaja.</div>
+      </div>
+      <div class="included__card">
+        <div class="included__card-icon">💬</div>
+        <div class="included__card-title">Promptide kogumik</div>
+        <div class="included__card-text">Valmis tekstid, mida saad kohe ChatGPT-sse või Claude'i kleepida.</div>
+      </div>
+      <div class="included__card">
+        <div class="included__card-icon">👥</div>
+        <div class="included__card-title">Kogukond</div>
+        <div class="included__card-text">Hoia end vastutuslikuna ja jaga edusamme Slacki kogukonnas.</div>
+      </div>
+      <div class="included__card">
+        <div class="included__card-icon">🏅</div>
+        <div class="included__card-title">Tunnistus</div>
+        <div class="included__card-text">Tallinna Majanduskooli tunnistus, mille saad jagada LinkedInis või tööandjaga.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="agenda">
+  <div class="container">
+    <h2>Päevakava</h2>
+    <p style="margin-bottom: 28px; color: var(--gray-500); font-size: 0.95rem;">8. juuni 2026 · 8 akadeemilist tundi</p>
+    <div class="agenda__timeline">
+      <div class="agenda__block">
+        <div class="agenda__time">09:00 – 10:30</div>
+        <div class="agenda__content">
+          <div class="agenda__block-title">Plokk 1 — AI vestluse alused</div>
+          <div class="agenda__block-desc">Mis on vaibkoodimine, kuidas AI-le õigeid küsimusi esitada, esimene praktiline harjutus.</div>
+        </div>
+      </div>
+      <div class="agenda__block">
+        <div class="agenda__time">10:45 – 12:15</div>
+        <div class="agenda__content">
+          <div class="agenda__block-title">Plokk 2 — WordPressi muutmine AI-ga</div>
+          <div class="agenda__block-desc">Kuhu kood käib, sektsioonide loomine Elementorisse, SEO-optimeeritud sisu, FAQ schema.</div>
+        </div>
+      </div>
+      <div class="agenda__block agenda__block--lunch">
+        <div class="agenda__time">12:15 – 13:00</div>
+        <div class="agenda__content">
+          <div class="agenda__block-title">🍽 Lõuna</div>
+        </div>
+      </div>
+      <div class="agenda__block">
+        <div class="agenda__time">13:00 – 14:30</div>
+        <div class="agenda__content">
+          <div class="agenda__block-title">Plokk 3 — Lovable'iga ehitamine</div>
+          <div class="agenda__block-desc">Esimese tööriista loomine, maandumisleht 15 minutiga, lõksude vältimine.</div>
+        </div>
+      </div>
+      <div class="agenda__block">
+        <div class="agenda__time">14:45 – 16:15</div>
+        <div class="agenda__content">
+          <div class="agenda__block-title">Plokk 4 — Sidumine ja avaldamine</div>
+          <div class="agenda__block-desc">Lovable + WordPressi iframe, oma domeeni sidumine, vigade parandamine, Q&amp;A.</div>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="agenda__full-link">Vaata täielikku päevakava →</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="container">
+    <h2>Osalejate tagasiside</h2>
+    <div class="reviews__rating">
+      <span class="reviews__stars">★★★★★</span>
+      <span class="reviews__score">4.8</span>
+      <span style="color: var(--gray-400)">/</span>
+      <span class="reviews__score" style="font-size: 1rem; color: var(--gray-500);">5.0</span>
+      <span class="reviews__count">— [X varasema osaleja arvustused]</span>
+    </div>
+    <div class="reviews__grid">
+      <div class="review-card">
+        <div class="review-card__quote">Ma ei oodanud, et niivõrd kiiresti hakkan AI-ga oma lehel päris muudatusi tegema. Pärast esimest harjutust tundsin end juba mugavalt.</div>
+        <div class="review-card__author">Sabrina</div>
+        <div class="review-card__role">Turunduse projektijuht · [Firma]</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card__quote">Loomulik jätk teistele AI-koolitustele, mida olen läbinud. Tutvustas mind keerukamate kontseptsioonidega — andmebaasid, turvalisus, integratsioonid. Soovitan!</div>
+        <div class="review-card__author">James</div>
+        <div class="review-card__role">Asutaja · [Firma]</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card__quote">Suurepärane sissejuhatus tänapäevastesse vaibkoodimise tööriistadesse. Kohortõpe töötab — õppisin kaasõpilastest sama palju kui juhendajalt.</div>
+        <div class="review-card__author">Laura</div>
+        <div class="review-card__role">Tooteomanik · [Firma]</div>
+      </div>
+      <div class="review-card">
+        <div class="review-card__quote">Hea õpiformaat — väikesed sammud, päris ehitustöö lõpus. Teiste projekte vaadata oli inspireeriv.</div>
+        <div class="review-card__author">Ina</div>
+        <div class="review-card__role">AI-strateeg · [Firma]</div>
+      </div>
+    </div>
+    <a href="#" class="reviews__more">Loe rohkem arvustusi →</a>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section class="stories">
+  <div class="container">
+    <h2>Edulood — mida varasemad osalejad on teinud</h2>
+    <div class="stories__list">
+      <div class="story-card">
+        <div class="story-card__name">Mari</div>
+        <div class="story-card__context">Ehitas oma kohvikule broneerimissüsteemi.</div>
+        <div class="story-card__text">Kaks kuud pärast koolitust kirjutas mulle:</div>
+        <div class="story-card__quote">"Kokkuhoid agentuurile mineva arve pealt: 2400 €. Aga kõige parem on see, et saan ise muuta."</div>
+      </div>
+      <div class="story-card">
+        <div class="story-card__name">Tõnu</div>
+        <div class="story-card__context">Oli senini sõltunud arendajast iga lehemuudatuse pärast — haldab nüüd kõiki kolme oma e-poe maandumislehte ise.</div>
+        <div class="story-card__quote">"Kampaaniad, mis varem võtsid kaks nädalat, on nüüd ühe õhtuga tehtud."</div>
+      </div>
+      <div class="story-card">
+        <div class="story-card__name">Kristel</div>
+        <div class="story-card__context">Turundusjuht 12-inimeselises ettevõttes — ehitas pärast koolitust oma kolleegidele AI-juhise, kuidas firma kodulehte ise muuta.</div>
+        <div class="story-card__quote">"Nüüd ei pea kõik minu juurde tulema iga sõnamuutuse pärast."</div>
+      </div>
+    </div>
+    <p class="stories__note">* Need on näidislood — asenda päris osalejate lugudega, kui sul on need olemas.</p>
+  </div>
+</section>
+
+<!-- CTA MID-PAGE -->
+<section class="cta-section" id="register">
+  <div class="container" style="text-align: center;">
+    <h2>Alusta täna</h2>
+    <p>8. juuni 2026 · Kohti on piiratud arv</p>
+    <a href="#" class="btn btn--primary btn--lg">REGISTREERU SIIN →</a>
+    <p class="cta-section__note">💡 Töötukassa tunnustatud · Tasuta tühistamine kuni 7 päeva enne</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="container">
+    <h2>Hind</h2>
+    <div class="pricing__card pricing__card--featured">
+      <div class="pricing__badge">Varajane registreerumine</div>
+      <div class="pricing__row pricing__row--strike">
+        <span class="pricing__row-label">Tavahind</span>
+        <span class="pricing__row-price">[XXX] € + km</span>
+      </div>
+      <div class="pricing__row">
+        <span class="pricing__row-label">Varajane registreerumine kuni <strong>[KUUPÄEV]</strong></span>
+        <span class="pricing__row-price pricing__row-price--featured">[XXX] € + km</span>
+      </div>
+      <div class="pricing__row">
+        <span class="pricing__row-label">Grupisoodustus (3+ inimest)</span>
+        <span class="pricing__row-price">[XXX] € + km / osaleja</span>
+      </div>
+      <div class="pricing__footer">
+        <div class="pricing__ttk">
+          💡 <strong>Töötukassa tunnustatud koolitus</strong> — vajadusel saad toetust taotleda.
+        </div>
+        <a href="#register" class="btn btn--primary" style="text-align: center;">BRONEERI OMA KOHT →</a>
+        <span class="pricing__vat">Hinnad on näidatud ilma käibemaksuta.</span>
+      </div>
+    </div>
+    <p class="pricing__contact" style="margin-top: 20px;">
+      Küsimused? Kirjuta: <a href="mailto:[email]">[email]</a> · <a href="tel:[telefon]">[telefon]</a>
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <h2>Korduma kippuvad küsimused</h2>
+    <div class="faq__list">
+
+      <div class="faq__item open">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Kas mul on vaja koodimiskogemust?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Ei. See koolitus on loodud just neile, kel pole arendajataustaga. Vaibkoodimine tähendab, et sa ei kirjuta koodi — sa kirjeldad AI-le, mida tahad, ja tema teeb selle ära.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Milliseid tööriistu ma õpin?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          WordPress + Elementor, ChatGPT või Claude, Lovable. Kõigil on tasuta versioonid, millest piisab koolitusel ja esimeste projektide jaoks.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Kas mul peab olema oma lehe-idee enne tulekut?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Ei pea. Kui sul on oma WordPressi leht, saad koolituse jooksul sellel päris muudatusi teha. Kui pole — pakume näidisprojekti, millega harjutada.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Kas saan koolituse eest tööandjalt tagasi küsida?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Jah. Saadame sulle pärast registreerumist arve ja koolituskirjelduse, mille saad tööandjale esitada. Töötukassa tunnustatud koolitus tähendab, et osad osalejad saavad ka Töötukassa toetust taotleda.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Mis siis, kui ei saa kohale tulla?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Kõik osalejad saavad päeva salvestuse. Kui jääd päeva pealt eemale, saad kõik osad järele vaadata.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Mis siis, kui see mulle ei sobi?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Kuni 7 päeva enne koolitust saad tasuta tühistada ja raha tagasi. Hilisemate tühistamiste puhul saad arve teisele Tallinna Majanduskooli koolitusele üle kanda.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Kuidas suhtlen teiste osalejatega?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Loome osalejatele Slacki kanali, kus saate enne ja pärast koolitust küsimusi esitada ja edusamme jagada.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Töötan täiskohaga — kui palju aega see võtab?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Üks päev (8. juuni). Eelnev ettevalmistus on umbes 15 minutit (kontode loomine, mille juhise saadame meilile).
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Mis teeb selle koolituse eriliseks?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Eestikeelne, praktiline, kohalike näidetega. Ei ole teoreetiline ülevaade — sa lahkud päeva lõpus reaalse tulemusega oma lehel.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Kuidas see erineb teistest AI-koolitustest?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Enamik AI-koolitusi õpetab, kuidas AI-d kasutada üldiselt. Meie koolitus õpetab, kuidas seda integreerida sinu olemasoleva (või tulevase) WordPressi lehega — ja kuidas täiendada seda Lovable'i tööriistadega.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Mis juhtub pärast koolitust?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Saad Slacki kogukonnale ligipääsu, kus saad küsimusi küsida ja edusamme jagada. Sul on eluaegne ligipääs salvestusele ja promptide kogumikule.
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__question" onclick="toggleFaq(this)">
+          Mis on tagastuspoliitika?
+          <span class="faq__question-icon">+</span>
+        </button>
+        <div class="faq__answer">
+          Kuni 7 päeva enne koolitust 100% tagasi. Hilisem tühistamine — koht teisele Tallinna Majanduskooli koolitusele.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES SECTION -->
+<section style="background: var(--gray-50);">
+  <div class="container">
+    <h2>Mida saad selle päevaga ehitada</h2>
+    <p style="margin-bottom: 32px; color: var(--gray-500);">Täida päris töödega varasematest koolitustest või enda näidetega.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+      <div style="background: var(--gray-200); border-radius: 10px; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; color: var(--gray-500);">Kuvatõmmis 1</div>
+      <div style="background: var(--gray-200); border-radius: 10px; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; color: var(--gray-500);">Kuvatõmmis 2</div>
+      <div style="background: var(--gray-200); border-radius: 10px; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; color: var(--gray-500);">Kuvatõmmis 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Reserveeri oma koht — 8. juuni 2026</h2>
+    <p>Kohti on piiratud arv. Varajane hind kehtib kuni [KUUPÄEV].</p>
+    <a href="#register" class="btn btn--primary btn--lg">REGISTREERU SIIN →</a>
+    <p class="cta-section__note">Küsimused? <a href="mailto:[email]" style="color: rgba(255,255,255,0.6);">[email]</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__school">
+        <div class="footer__school-logo">Tallinna Majanduskool</div>
+        <p class="footer__school-text">Töötukassa tunnustatud koolitus. Tunnistus, mille saad jagada LinkedInis.</p>
+      </div>
+      <div class="footer__contact">
+        <p>Küsimused?</p>
+        <p><a href="mailto:[email]">[email]</a></p>
+        <p><a href="tel:[telefon]">[telefon]</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA (mobile) -->
+<div class="sticky-cta">
+  <div>
+    <div class="sticky-cta__text">8. juuni 2026</div>
+    <div class="sticky-cta__sub">Kohti on piiratud arv</div>
+  </div>
+  <a href="#register" class="btn btn--primary">Registreeru →</a>
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq__item');
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
